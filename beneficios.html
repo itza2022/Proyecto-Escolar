@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beneficios de la Energía Renovable - Transición Energética">
+    
+    <title>Beneficios | EnergíaVerde</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" title="Ir a inicio">Energía<span>Verde</span></a>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="beneficios.html" class="active">Beneficios</a></li> <li><a href="desafios.html">Desafíos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-section">
+        <div class="section-title-container">
+            <span class="hero-tag reveal-anim">¿Por qué cambiar?</span>
+            <h1 class="reveal-anim delay-1">Los Beneficios de la Energía Limpia</h1>
+            <p class="reveal-anim delay-2">
+                Adoptar fuentes renovables no solo protege el medio ambiente, sino que también transforma la economía global y mejora nuestra calidad de vida.
+            </p>
+        </div>
+
+        <div class="benefits-grid">
+            
+            <div class="benefit-item reveal-anim">
+                <div class="benefit-icon">🌱</div>
+                <h3>Reducción de Emisiones CO₂</h3>
+                <p>Las energías renovables no emiten gases de efecto invernadero en sus procesos de generación, siendo la herramienta clave para frenar el calentamiento global y limpiar el aire de nuestras ciudades.</p>
+            </div>
+
+            <div class="benefit-item reveal-anim delay-1">
+                <div class="benefit-icon">💰</div>
+                <h3>Ahorro a Largo Plazo</h3>
+                <p>Aunque la inversión inicial puede ser significativa, el sol y el viento son recursos gratuitos. Esto reduce drásticamente los costos de las facturas eléctricas para hogares e industrias a largo plazo.</p>
+            </div>
+
+            <div class="benefit-item reveal-anim delay-2">
+                <div class="benefit-icon">🔄</div>
+                <h3>Energía Inagotable</h3>
+                <p>A diferencia del carbón o el petróleo, que tienen reservas limitadas y decrecientes, los recursos naturales se regeneran continuamente y garantizan el suministro para las futuras generaciones.</p>
+            </div>
+
+            <div class="benefit-item reveal-anim delay-3">
+                <div class="benefit-icon">💼</div>
+                <h3>Creación de Empleo Verde</h3>
+                <p>La transición energética fomenta la creación de millones de puestos de trabajo en la fabricación, instalación, mantenimiento y desarrollo tecnológico de sistemas de energía limpia.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal-anim');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>

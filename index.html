@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transición Energética Sostenible - Descubre proyectos de energía renovable">
+        <!-- Apple iOS status bar color -->
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <!-- Windows tile color for pinned sites -->
+        <meta name="msapplication-TileColor" content="#10b981">
+    
+    <title>Transición Energética Sostenible | EnergíaVerde</title>
+    
+    <!-- Fuentes modernas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<body>
+
+    <!-- NAV: Barra de Navegación -->
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" title="Ir a inicio">Energía<span>Verde</span></a>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="beneficios.html">Beneficios</a></li>
+                    <li><a href="desafios.html">Desafíos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Portada de Impacto -->
+    <section class="hero-section" id="inicio" aria-label="Sección principal">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag reveal-anim">El Presente es Sostenible</span>
+            <h1 class="reveal-anim delay-1">La Transición Energética es Ahora</h1>
+            <p class="reveal-anim delay-2">
+                La energía limpia ya no es el futuro, es nuestro presente. Cada vez más hogares, empresas y gobiernos apuestan por fuentes renovables para reducir emisiones, ahorrar costes y garantizar un planeta habitable.
+            </p>
+            <div class="hero-actions reveal-anim delay-3">
+                <a href="proyectos.html" class="btn btn-primary">Descubrir Proyectos</a>
+                <a href="beneficios.html" class="btn btn-secondary">Saber Más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUMEN DE SECCIONES (Explora el Sitio) -->
+    <main class="content-section summary-section">
+        <div class="section-title-container">
+            <span class="hero-tag reveal-anim">¿Qué encontrarás aquí?</span>
+            <h2 class="reveal-anim delay-1">Explora la Energía del Mañana</h2>
+            <p class="reveal-anim delay-2">Una mirada integral hacia el cambio de matriz energética global.</p>
+        </div>
+
+        <div class="summary-grid">
+            
+            <!-- Tarjeta 1: Proyectos -->
+            <article class="summary-card reveal-anim">
+                <div class="card-image-wrapper">
+                    <img src="imagenes/proyecto_ener.jpg" alt="Proyectos de energía renovable">
+                </div>
+                <div class="card-body">
+                    <h3>Nuestros Proyectos</h3>
+                    <p>Conoce las iniciativas e instalaciones fotovoltaicas, eólicas y de hidrógeno verde que están liderando el cambio en el planeta.</p>
+                    <a href="proyectos.html" class="card-link">Ver Proyectos &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2: Beneficios -->
+            <article class="summary-card reveal-anim delay-1">
+                <div class="card-image-wrapper">
+                    <img src="imagenes/beneficio_ecologico.png" alt="Beneficios ambientales y económicos">
+                </div>
+                <div class="card-body">
+                    <h3>Grandes Beneficios</h3>
+                    <p>Descubre el impacto positivo: desde la drástica reducción de emisiones de CO₂ hasta el ahorro económico y la creación de empleos verdes.</p>
+                    <a href="beneficios.html" class="card-link">Ver Beneficios &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3: Desafíos -->
+            <article class="summary-card reveal-anim delay-2">
+                <div class="card-image-wrapper">
+                    <img src="imagenes/desafio.jpg" alt="Desafíos de la infraestructura energética">
+                </div>
+                <div class="card-body">
+                    <h3>Los Desafíos</h3>
+                    <p>Analiza los retos técnicos actuales como la intermitencia de recursos, el almacenamiento en baterías y la modernización de redes.</p>
+                    <a href="desafios.html" class="card-link">Ver Desafíos &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Script de Animaciones -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal-anim');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <!-- SECCIÓN NUESTRA PROPUESTA / PROTOTIPO REAL -->
+    <section class="content-section prototype-section">
+        <div class="prototype-container">
+            <div class="prototype-text reveal-anim">
+                <span class="hero-tag">Prototipo Escolar</span>
+                <h2>Energía Limpia en Acción</h2>
+                <p>
+                    Para demostrar la viabilidad de las energías renovables, desarrollamos un sistema de bombeo automatizado alimentado 100% por energía solar. 
+                </p>
+                <p>
+                    Utilizando un panel fotovoltaico compacto, capturamos la radiación del sol para accionar de manera directa una bomba hidráulica sumergible. Este tipo de proyectos demuestra cómo la tecnología limpia puede implementarse a pequeña escala para sistemas de riego sostenibles o fuentes autónomas sin depender de la red eléctrica tradicional.
+                </p>
+            </div>
+            <div class="prototype-image-wrapper reveal-anim delay-1">
+                <!-- Aquí usas la imagen que me acabas de pasar -->
+                <img src="imagenes/panel_solar.jpeg" alt="Prototipo de bombeo solar fotovoltaico">
+            </div>
+        </div>
+    </section>
+
+</body>

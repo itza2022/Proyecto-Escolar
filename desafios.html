@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Desafíos de la Energía Renovable - Transición Energética">
+    
+    <title>Desafíos | EnergíaVerde</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" title="Ir a inicio">Energía<span>Verde</span></a>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="beneficios.html">Beneficios</a></li>
+                    <li><a href="desafios.html" class="active">Desafíos</a></li> </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-section">
+        <div class="section-title-container">
+            <span class="hero-tag reveal-anim">El camino por recorrer</span>
+            <h1 class="reveal-anim delay-1">Los Retos de la Transición</h1>
+            <p class="reveal-anim delay-2">
+                A pesar de sus claras ventajas, la migración total hacia un modelo 100% limpio enfrenta obstáculos complejos que la ciencia y la ingeniería están resolviendo.
+            </p>
+        </div>
+
+        <div class="challenges-container">
+            
+            <section class="challenge-block reveal-anim">
+                <div class="challenge-number">01</div>
+                <div class="challenge-text">
+                    <h3>Intermitencia de los Recursos</h3>
+                    <p>El sol no siempre brilla y el viento no siempre sopla con la misma intensidad. Depender de la naturaleza exige el desarrollo de baterías masivas y sistemas de almacenamiento eficientes para garantizar electricidad cuando no haya producción directa.</p>
+                </div>
+            </section>
+
+            <section class="challenge-block reveal-anim delay-1">
+                <div class="challenge-number">02</div>
+                <div class="challenge-text">
+                    <h3>Modernización de la Red Eléctrica</h3>
+                    <p>Las redes de distribución actuales se diseñaron para plantas de energía centralizadas (fósiles). Adaptarlas para recibir energía bidireccional desde miles de puntos dispersos (como paneles en techos particulares) requiere una inversión tecnológica colosal.</p>
+                </div>
+            </section>
+
+            <section class="challenge-block reveal-anim delay-2">
+                <div class="challenge-number">03</div>
+                <div class="challenge-text">
+                    <h3>Costes Iniciales y Materiales Críticos</h3>
+                    <p>La construcción de grandes infraestructuras limpias requiere una fuerte inversión inicial de capital. Además, tecnologías como las baterías y los aerogeneradores dependen de minerales escasos (litio, cobalto, tierras raras), cuya extracción plantea retos geopolíticos y ambientales secundarios.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal-anim');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>

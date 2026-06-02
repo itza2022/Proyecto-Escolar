@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos de Energía Renovable - Transición Energética">
+    
+    <title>Proyectos | EnergíaVerde</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" title="Ir a inicio">Energía<span>Verde</span></a>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyectos.html" class="active">Proyectos</a></li> <li><a href="beneficios.html">Beneficios</a></li>
+                    <li><a href="desafios.html">Desafíos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-section">
+        <div class="section-title-container">
+            <span class="hero-tag reveal-anim">Iniciativas Globales</span>
+            <h1 class="reveal-anim delay-1">Proyectos que Transforman el Mundo</h1>
+            <p class="reveal-anim delay-2">
+                Descubre cómo las tecnologías limpias se están implementando a gran escala para cambiar nuestra matriz energética.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+            
+            <article class="project-card reveal-anim">
+                <div class="project-image">
+                    <img src="imagenes/parquefoto (1).jpg" alt="Parque Solar Fotovoltaico">
+                </div>
+                <div class="project-info">
+                    <h3>Parques Solares a Gran Escala</h3>
+                    <p>Instalaciones masivas de paneles fotovoltaicos que capturan la radiación solar para abastecer a miles de hogares con energía limpia y constante.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal-anim delay-1">
+                <div class="project-image">
+                    <img src="imagenes/parque_eolico.jpg" alt="Parque Eólico">
+                </div>
+                <div class="project-info">
+                    <h3>Energía Eólica Onshore y Offshore</h3>
+                    <p>Aerogeneradores de última generación ubicados en tierra y en alta mar, aprovechando las corrientes de aire más fuertes para generar electricidad masiva.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal-anim delay-2">
+                <div class="project-image">
+                    <img src="imagenes/vista_3.jpg" alt="Planta de Hidrógeno Verde">
+                </div>
+                <div class="project-info">
+                    <h3>Plantas de Hidrógeno Verde</h3>
+                    <p>El combustible del futuro. Producido mediante la electrólisis del agua utilizando fuentes 100% renovables, ideal para descarbonizar industrias pesadas.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal-anim');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
